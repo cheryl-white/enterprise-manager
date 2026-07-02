@@ -23,7 +23,11 @@ export async function POST(req: Request) {
   `;
 
   // 生成 token 并写入 cookie
-  const token = await signToken({ id: user.id, email: user.email });
+  const token = await signToken({
+    id: user.id,
+    email: user.email,
+    username: name,
+  });
   const res = NextResponse.json({ success: true, user });
   res.cookies.set("token", token, {
     httpOnly: true,
