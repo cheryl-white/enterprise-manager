@@ -5,7 +5,7 @@ import { Loading } from "../Componments";
 import { Suspense, useState } from "react";
 import { Image, ConfigProvider } from "antd";
 import type { ColorPickerProps, GetProp } from "antd";
-
+import { usePathname, useRouter } from "next/navigation";
 import React from "react";
 
 export default function RootLayout({
@@ -37,10 +37,14 @@ export default function RootLayout({
 
   type Theme = "dark" | "light";
   const [theme, setTheme] = useState<Theme>("light");
+  const router = useRouter();
   const [data, setData] = React.useState<ThemeData>(defaultData);
-
+  const pathname = usePathname();
   const handleTheme = () => {
     setTheme(theme === "dark" ? "light" : "dark");
+  };
+  const logout = () => {
+    router.push("/routes/login");
   };
   return (
     <div className="h-full  flex flex-col">
@@ -72,31 +76,49 @@ export default function RootLayout({
                 <span className="text-yellow-200">E</span>NTERPRISE MANAGER
               </div>
             </div>
-
-            <button
-              className="flex items-center p-2  hover:bg-gray-200 rounded-sm"
-              onClick={() => {
-                handleTheme();
-              }}
-            >
-              {theme === "light" ? (
-                <Image
-                  src="/theme/light.svg"
-                  alt="企业管理系统图标"
-                  width={28}
-                  height={28}
-                  preview={false}
-                />
+            <div className="flex flex-row gap-1 items-center">
+              <button
+                className="flex items-center p-2  hover:bg-gray-200 rounded-sm"
+                onClick={() => {
+                  handleTheme();
+                }}
+              >
+                {theme === "light" ? (
+                  <Image
+                    src="/theme/light.svg"
+                    alt="企业管理系统图标"
+                    width={28}
+                    height={28}
+                    preview={false}
+                  />
+                ) : (
+                  <Image
+                    src="/theme/dark.svg"
+                    alt="企业管理系统图标"
+                    width={28}
+                    height={28}
+                    preview={false}
+                  />
+                )}
+              </button>
+              {/^\/routes\/users(\/.*)?$/.test(pathname) ? (
+                <button
+                  onClick={logout}
+                  className="flex items-center p-2  hover:bg-gray-200 rounded-sm"
+                >
+                  <Image
+                    src="/theme/logout.svg"
+                    alt="登出"
+                    width={24}
+                    height={24}
+                    preview={false}
+                  />
+                  登出
+                </button>
               ) : (
-                <Image
-                  src="/theme/dark.svg"
-                  alt="企业管理系统图标"
-                  width={28}
-                  height={28}
-                  preview={false}
-                />
+                ""
               )}
-            </button>
+            </div>
           </div>
           <AntdRegistry>{children}</AntdRegistry>
         </ConfigProvider>

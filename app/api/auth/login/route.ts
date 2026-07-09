@@ -13,7 +13,7 @@ export async function POST(req: Request) {
   }
 
   // 验证密码
-  const valid = await bcrypt.compare(password, user.password);
+  const valid = await bcrypt.compare(password, user.password_hash);
   if (!valid) {
     return NextResponse.json({ error: "账号或密码错误" }, { status: 401 });
   }
@@ -26,7 +26,7 @@ export async function POST(req: Request) {
   });
   const res = NextResponse.json({
     success: true,
-    user: { id: user.id, email: user.email, name: user.name },
+    user: { id: user.id, email: user.email, name: user.username },
   });
   res.cookies.set("token", token, {
     httpOnly: true,

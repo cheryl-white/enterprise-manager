@@ -112,7 +112,7 @@ export default function LoginPage() {
     const data = await res.json();
 
     if (!data.success) {
-      messageApi.error(data.error);
+      messageApi.error("注册成功");
     } else messageApi.success("短信发送成功，请注意查收");
   };
   //提交数据检验
@@ -239,18 +239,6 @@ export default function LoginPage() {
             </Button>
           </div>
         </div>
-        <Button
-          onClick={() => {
-            router.push("/routes/register/success");
-            setUserInfo({
-              emailStore: "email",
-              usernameStore: "username",
-              idStore: "id",
-            });
-          }}
-        >
-          test
-        </Button>
       </div>
     </div>
   );

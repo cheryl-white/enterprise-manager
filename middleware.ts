@@ -8,13 +8,21 @@ export async function middleware(req: NextRequest) {
   if (pathname === "/") {
     return NextResponse.redirect(new URL("/routes/login", req.url));
   }
-  const needsAuth = protectedPaths.some((path) => pathname.startsWith(path));
+
+  // ✅ 精确匹配：只放行 /login 或 /login/
+  const isLoginPage = pathname === "/login" || pathname === "/login/";
+
+  // ❌ 拦截所有 /login/xxx (包括 /login/1, /login/abc 等)
+  const isProtectedLoginRoute =
+    pathname.startsWith("/routes/login/") && !isLoginPage;
+  const needsAuth =
+    isProtectedLoginRoute ||
+    protectedPaths.some((path) => pathname.startsWith(path));
   if (!needsAuth) {
     return NextResponse.next();
   }
 
   const token = req.cookies.get("token")?.value;
-  console.log("token");
   if (!token) {
     return NextResponse.redirect(new URL("/routes/login", req.url));
   }
