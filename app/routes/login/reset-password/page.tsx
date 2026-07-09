@@ -65,7 +65,7 @@ export default function LoginPage() {
     };
   }, [restSeconds]);
   const handleName = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setUserName(e.target.value);
+    // setUserName(e.target.value);
   };
 
   const [form] = Form.useForm();
